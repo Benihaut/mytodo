@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <p>{{ form.title.label }} {{ form.title() }}</p>
+    <p>{{ form.description.label }} {{ form.description() }}</p>
+    <p>{{ form.due_date.label }} {{ form.due_date() }}</p>
+    <p>{{ form.completed() }} {{ form.completed.label }}</p>
+    <p>{{ form.submit() }}</p>
+  </form>
+{% endblock %}

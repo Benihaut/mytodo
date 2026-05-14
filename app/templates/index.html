@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <p><a href="{{ url_for('main.create_task') }}">Nouvelle tâche</a></p>
+  <ul>
+  {% for t in tasks %}
+    <li>
+      <strong>{{ t.title }}</strong>
+      {% if t.completed %} (terminée){% endif %}
+      <p>{{ t.description }}</p>
+      <small>Créée: {{ t.created_at }} {% if t.due_date %} - Échéance: {{ t.due_date }}{% endif %}</small>
+      <form action="{{ url_for('main.toggle_task', id=t.id) }}" method="post" style="display:inline">
+        <button type="submit">Toggle</button>
+      </form>
+      <a href="{{ url_for('main.edit_task', id=t.id) }}">Éditer</a>
+      <form action="{{ url_for('main.delete_task', id=t.id) }}" method="post" style="display:inline">
+        <button type="submit">Supprimer</button>
+      </form>
+    </li>
+  {% else %}
+    <li>Aucune tâche</li>
+  {% endfor %}
+  </ul>
+{% endblock %}
